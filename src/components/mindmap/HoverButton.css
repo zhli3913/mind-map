@@ -1,0 +1,32 @@
+/* 节点悬浮加号按钮 */
+.node-hover-add-btn {
+  position: absolute;
+  right: -12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #1890ff;
+  color: #fff;
+  font-size: 16px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0;
+  transition: all 0.2s ease;
+  z-index: 100;
+  box-shadow: 0 2px 6px rgba(24, 144, 255, 0.4);
+}
+
+.node-hover-add-btn:hover {
+  background: #40a9ff;
+  transform: translateY(-50%) scale(1.1);
+}
+
+/* 节点卡片悬浮时显示加号按钮 */
+.custom-node-card:hover .node-hover-add-btn {
+  opacity: 1;
+}

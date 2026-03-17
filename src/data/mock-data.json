@@ -1,0 +1,264 @@
+{
+  "id": "root",
+  "text": "项目计划",
+  "taskInfo": {
+    "type": "task",
+    "status": "inProgress",
+    "priority": "normal",
+    "progress": 30,
+    "startDate": "2026-03-15",
+    "endDate": "2026-03-22",
+    "duration": 7,
+    "assignee": "李四",
+    "creator": "张三"
+  },
+  "children": [
+    {
+      "id": "node1",
+      "text": "需求分析",
+      "taskInfo": {
+        "type": "task",
+        "status": "completed",
+        "priority": "normal",
+        "progress": 100,
+        "startDate": "2026-03-15",
+        "endDate": "2026-03-22",
+        "duration": 7,
+        "assignee": "王五",
+        "creator": "李四"
+      },
+      "children": [
+        {
+          "id": "node1-1",
+          "text": "用户调研",
+          "nodeType": "serial",
+          "taskInfo": {
+            "type": "serial",
+            "status": "defining",
+            "priority": "normal",
+            "progress": 0,
+            "startDate": "2026-03-15",
+            "endDate": "2026-03-22",
+            "duration": 7,
+            "assignee": "赵六",
+            "creator": "王五"
+          },
+          "children": []
+        },
+        {
+          "id": "node1-2",
+          "text": "需求文档编写",
+          "nodeType": "serial",
+          "taskInfo": {
+            "type": "serial",
+            "status": "inProgress",
+            "priority": "normal",
+            "progress": 60,
+            "startDate": "2026-03-15",
+            "endDate": "2026-03-22",
+            "duration": 7,
+            "assignee": "张三",
+            "creator": "王五",
+            "deliverables": ["xxx.pdf","14545.docx"]
+          },
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "node2",
+      "text": "系统设计",
+      "taskInfo": {
+        "type": "task",
+        "status": "inProgress",
+        "priority": "high",
+        "progress": 60,
+        "startDate": "2026-03-15",
+        "endDate": "2026-03-22",
+        "duration": 7,
+        "assignee": "钱七",
+        "creator": "李四"
+      },
+      "children": [
+        {
+          "id": "node2-1",
+          "text": "架构设计",
+          "taskInfo": {
+            "type": "task",
+            "status": "completed",
+            "priority": "high",
+            "progress": 100,
+            "startDate": "2026-03-15",
+            "endDate": "2026-03-22",
+            "duration": 7,
+            "assignee": "张三",
+            "creator": "钱七"
+          },
+          "children": []
+        },
+        {
+          "id": "node2-2",
+          "text": "接口设计",
+          "taskInfo": {
+            "type": "task",
+            "status": "inProgress",
+            "priority": "normal",
+            "progress": 50,
+            "startDate": "2026-03-15",
+            "endDate": "2026-03-22",
+            "duration": 7,
+            "assignee": "张三",
+            "creator": "钱七"
+          },
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "node3",
+      "text": "开发实现",
+      "taskInfo": {
+        "type": "task",
+        "status": "defining",
+        "priority": "normal",
+        "progress": 0,
+        "startDate": "2026-03-15",
+        "endDate": "2026-03-22",
+        "duration": 7,
+        "assignee": "张三",
+        "creator": "系统管理员"
+      },
+      "children": [
+        {
+          "id": "node3-1",
+          "text": "前端开发",
+          "taskInfo": {
+            "type": "task",
+            "status": "defining",
+            "priority": "normal",
+            "progress": 0,
+            "startDate": "2026-03-15",
+            "endDate": "2026-03-22",
+            "duration": 7,
+            "assignee": "张三",
+            "creator": "系统管理员"
+          },
+          "children": []
+        },
+        {
+          "id": "node3-2",
+          "text": "后端开发",
+          "taskInfo": {
+            "type": "task",
+            "status": "defining",
+            "priority": "normal",
+            "progress": 0,
+            "startDate": "2026-03-15",
+            "endDate": "2026-03-22",
+            "duration": 7,
+            "assignee": "张三",
+            "creator": "系统管理员"
+          },
+          "children": []
+        },
+        {
+          "id": "node3-3",
+          "text": "数据库搭建",
+          "taskInfo": {
+            "type": "task",
+            "status": "defining",
+            "priority": "normal",
+            "progress": 0,
+            "startDate": "2026-03-15",
+            "endDate": "2026-03-22",
+            "duration": 7,
+            "assignee": "张三",
+            "creator": "系统管理员"
+          },
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "node4",
+      "text": "测试验收",
+      "taskInfo": {
+        "type": "task",
+        "status": "defining",
+        "priority": "normal",
+        "progress": 0,
+        "startDate": "2026-03-15",
+        "endDate": "2026-03-22",
+        "duration": 7,
+        "assignee": "张三",
+        "creator": "系统管理员"
+      },
+      "children": [
+        {
+          "id": "node4-1",
+          "text": "单元测试",
+          "taskInfo": {
+            "type": "task",
+            "status": "defining",
+            "priority": "normal",
+            "progress": 0,
+            "startDate": "2026-03-15",
+            "endDate": "2026-03-22",
+            "duration": 7,
+            "assignee": "张三",
+            "creator": "系统管理员"
+          },
+          "children": []
+        },
+        {
+          "id": "node4-2",
+          "text": "集成测试",
+          "taskInfo": {
+            "type": "task",
+            "status": "defining",
+            "priority": "normal",
+            "progress": 0,
+            "startDate": "2026-03-15",
+            "endDate": "2026-03-22",
+            "duration": 7,
+            "assignee": "张三",
+            "creator": "系统管理员"
+          },
+          "children": []
+        },
+        {
+          "id": "node4-3",
+          "text": "用户验收",
+          "taskInfo": {
+            "type": "task",
+            "status": "defining",
+            "priority": "normal",
+            "progress": 0,
+            "startDate": "2026-03-15",
+            "endDate": "2026-03-22",
+            "duration": 7,
+            "assignee": "张三",
+            "creator": "系统管理员"
+          },
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "node5",
+      "text": "项目交付",
+      "taskInfo": {
+        "type": "task",
+        "status": "defining",
+        "priority": "normal",
+        "progress": 0,
+        "startDate": "2026-03-15",
+        "endDate": "2026-03-22",
+        "duration": 7,
+        "assignee": "张三",
+        "creator": "系统管理员"
+      },
+      "children": []
+    }
+  ]
+}

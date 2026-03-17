@@ -1,0 +1,41 @@
+.create-node-modal .modal-content {
+  padding: 8px 0;
+}
+
+.create-node-modal .form-section {
+  margin-bottom: 16px;
+}
+
+.create-node-modal .section-label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #333;
+  font-size: 14px;
+}
+
+.create-node-modal .section-label .required {
+  color: #ff4d4f;
+  margin-left: 4px;
+}
+
+.create-node-modal .node-type-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.create-node-modal .node-type-icon {
+  font-size: 14px;
+  color: #1890ff;
+}
+
+.create-node-modal .node-type-label {
+  font-weight: 500;
+}
+
+.create-node-modal .node-type-description {
+  margin-top: 8px;
+  font-size: 12px;
+  color: #999;
+}

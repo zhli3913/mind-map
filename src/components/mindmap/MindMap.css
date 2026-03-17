@@ -1,0 +1,499 @@
+/* MindMap 组件样式 */
+
+.mind-map-canvas {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--xmind-bg-color, #f5f5f5);
+  /* 网格背景由父组件控制 */
+}
+
+/* 确保 simple-mind-map 的样式正确应用 */
+.mind-map-canvas .smm-mind-map-container {
+  width: 100% !important;
+  height: 100% !important;
+  z-index: 1 !important; /* 确保在遮罩层下面 */
+  position: relative !important;
+}
+
+/* 禁用 simple-mind-map 元素的动画/过渡，防止闪烁 */
+.mind-map-canvas .smm-mind-map-container *,
+.mind-map-canvas .smm-node,
+.mind-map-canvas .smm-line,
+.mind-map-canvas .smm-node-container {
+  animation: none !important;
+  transition: none !important;
+}
+
+/* 加载遮罩层 - 始终覆盖内容 */
+.mind-map-canvas .loading-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #f5f5f5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999; /* 极高z-index确保覆盖 */
+  opacity: 1;
+  visibility: visible;
+}
+
+/* 初始化完成后 - 延迟后隐藏遮罩 */
+.mind-map-canvas.initialized .loading-overlay {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.5s ease-out, visibility 0.5s;
+  transition-delay: 1.5s; /* 等待视图完全稳定 */
+}
+
+/* 节点通用样式 */
+.mind-map-canvas .smm-node-container .smm-node {
+  border-radius: 6px;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* 选中节点样式 - 使用主色调 */
+.mind-map-canvas .smm-node-container .smm-node.smm-node-active {
+  box-shadow: 0 0 0 2px var(--xmind-primary-color, #1677ff) !important;
+  z-index: 10;
+}
+
+/* 根节点样式 - 更现代的渐变 */
+.mind-map-canvas .smm-node-container > .smm-node:first-child {
+  background: linear-gradient(135deg, var(--xmind-primary-color, #1677ff) 0%, var(--xmind-primary-hover, #4096ff) 100%);
+  color: white;
+  font-weight: 600;
+  font-size: 16px;
+  padding: 12px 24px;
+  box-shadow: 0 4px 12px rgba(22, 119, 255, 0.3);
+}
+
+/* 连线样式 */
+.mind-map-canvas .smm-line-container path {
+  stroke: #c0c0c0;
+  stroke-width: 2;
+  transition: stroke 0.3s;
+}
+
+/* 悬停时的连线效果 */
+.mind-map-canvas .smm-line-container path:hover {
+  stroke: var(--xmind-primary-color, #1677ff);
+}
+
+/* ================= 自定义节点样式 ================= */
+
+.node-wrapper {
+  padding: 16px 8px 8px 8px; /* 顶部增加 padding，为悬浮标签留出空间 */
+  position: relative;
+}
+
+.custom-node-card {
+  background: #ffffff;
+  border-radius: 12px; /* 加大圆角 */
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  border: 1px solid #a6a3a3; /* 更浅的边框 */
+  overflow: visible;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  position: relative;
+  transition: all 0.2s ease;
+  user-select: none;
+  min-height: 80px;
+  width: 280px;
+}
+
+.custom-node-card:hover {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  border-color: #e6e6e6;
+}
+
+/* 顶部 Header */
+.node-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start; /* 顶部对齐 */
+  padding: 8px 12px 4px 12px;
+  flex-shrink: 0;
+  min-height: 40px; /* 恢复高度 */
+}
+
+/* Header 中间区域：负责人 */
+.node-header-center {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 8px 8px;
+  margin-top: 4px;
+  margin-right: 18px;
+}
+
+.node-assignee-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  color: #555;
+  line-height: 1.2;
+}
+
+.node-assignee-header .role-icon {
+  margin-right: 4px;
+  font-size: 14px;
+}
+
+.node-assignee-header .role-name {
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 120px;
+}
+
+/* 0. 负责人 (居中显示) - 已移除 */
+/* .node-assignee-centered { ... } */
+
+/* 悬浮状态标签 (左上角外部) */
+.node-status-floating {
+  position: absolute;
+  top: -14px;
+  left: 0;
+  font-size: 11px;
+  padding: 3px 10px;
+  border-radius: 12px; /* 胶囊状 */
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.2;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  z-index: 50;
+  background: #fff;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+  border: 1px solid transparent;
+}
+
+/* 特定状态样式 (已移除，由 JS 动态控制) */
+/* .node-status-floating.done { ... } */
+
+/* 状态标签悬停效果 */
+.node-status-floating:hover {
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 6px 14px rgba(0,0,0,0.16);
+}
+
+/* 状态标签点击效果 */
+.node-status-floating:active {
+  transform: translateY(1px) scale(0.95);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+/* 左上角进度圆环 */
+.node-progress-ring {
+  width: 40px;
+  height: 40px;
+  margin-right: auto; /* 推到左侧 */
+  position: relative;
+  /* 调整位置，使其看起来像是在左上角 */
+  margin-top: 4px; 
+}
+
+.progress-circle {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 遮罩层，形成圆环效果 */
+.progress-inner {
+  width: 32px; /* 环的厚度 = (40 - 32) / 2 = 4px */
+  height: 32px;
+  background: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.progress-text {
+  line-height: 1;
+}
+
+.percent-symbol {
+  font-size: 9px;
+  margin-left: 1px;
+}
+
+/* 复选框样式重写 */
+.node-checkbox-wrapper {
+  display: flex;
+  align-items: flex-start;
+  margin-top: 4px;
+}
+
+.node-checkbox {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  background: #f0f0f0;
+  border-radius: 4px;
+  cursor: pointer;
+  position: relative;
+  border: 1px solid #d9d9d9;
+  transition: all 0.2s;
+  margin: 0;
+  pointer-events: auto;
+}
+
+.node-checkbox:checked {
+  background: var(--xmind-primary-color, #1677ff);
+  border-color: var(--xmind-primary-color, #1677ff);
+}
+
+.node-checkbox:checked::after {
+  content: '';
+  position: absolute;
+  left: 5px;
+  top: 2px;
+  width: 6px;
+  height: 10px;
+  border: solid white;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+/* 中间内容堆叠区 */
+.node-content-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 6px; /* 块之间的间距 */
+  padding: 0 12px 12px 12px;
+  flex: 1;
+}
+
+/* 1. 角色块 (已移除) */
+/* .node-block-role { ... } */
+
+/* 2. 任务名称块 */
+.node-block-title {
+  font-size: 20px; /* 增大字体 */
+  font-weight: 700; /* 加粗 */
+  color: #1a1a1a; /* 纯黑 */
+  line-height: 1.4;
+  /* 多行截断 */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  word-break: break-word;
+  text-align: center; /* 居中显示 */
+  margin-bottom: 6px; /* 增加底部间距 */
+}
+
+/* 3. 时间条样式 */
+.node-block-time {
+  /*display: flex;*/
+  /*align-items: center;*/
+  /*justify-content: space-between; !* 两端对齐 *!*/
+  /*gap: 6px;*/
+  /*font-size: 11px;*/
+  /*color: #666;*/
+  /*background: #f9f9f9; !* 浅灰背景 *!*/
+  /*padding: 6px 10px;*/
+  /*border-radius: 6px;*/
+  /*border: none; !* 移除边框，更干净 *!*/
+  /*white-space: nowrap;*/
+  /*margin-top: 4px;*/
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 11px;
+  color: #666;
+  background: #f9f9f9;
+  padding: 0px 20px;
+  border-radius: 6px;
+  border: none;
+  white-space: nowrap;
+  margin-top: 0px;
+}
+
+.time-left {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+  overflow: hidden;
+}
+
+.time-range {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.duration-badge {
+  color: #999;
+  font-size: 11px;
+  flex-shrink: 0;
+}
+
+/* 4. 交付物折叠区域 (新) */
+.node-deliverables-section {
+  border-top: 1px solid #f0f0f0;
+  margin-top: 8px;
+  background: #fafafa;
+  /*border-radius: 0 0 8px 8px; !* 底部圆角 *!*/
+  overflow: visible; /* 允许展开内容显示 */
+  border-radius: 0px 0px 12px 12px;
+}
+
+.deliverables-toggle {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 12px;
+  font-size: 11px;
+  color: #666;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  pointer-events: auto; /* 确保接收鼠标事件 */
+  user-select: none; /* 防止双击选中文本 */
+}
+
+.deliverables-toggle:hover {
+  background-color: #f0f0f0;
+}
+
+.toggle-left {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.toggle-icon {
+  font-size: 12px;
+}
+
+.arrow-icon {
+  font-size: 10px;
+  color: #999;
+  transition: transform 0.2s ease;
+}
+
+.arrow-icon.folded {
+  transform: rotate(0deg);
+}
+
+.arrow-icon.expanded {
+  transform: rotate(180deg);
+}
+
+.deliverables-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 8px 12px;
+  background: #fff;
+  border-top: 1px solid #f0f0f0;
+  border-radius: 0px 0px 12px 12px;
+}
+
+.deliverable-tag {
+  display: inline-flex;
+  align-items: center;
+  background: #f0f7ff;
+  border: 1px solid #bae0ff;
+  color: #1677ff;
+  padding: 1px 6px;
+  border-radius: 3px;
+  font-size: 10px;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  line-height: 1.4;
+}
+
+/* 左下角进度 - 优化定位 */
+.node-progress-badge {
+  position: absolute;
+  left: -8px; /* 向左偏移，悬挂效果 */
+  bottom: -8px; /* 向下偏移 */
+  width: 28px;
+  height: 28px;
+  background: #ffffff;
+  border: 2px solid #52c41a;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 9px;
+  font-weight: 700;
+  color: #52c41a;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+  z-index: 20; /* 确保在最上层 */
+}
+
+/* 选中状态下的自定义节点 */
+.smm-node-active .custom-node-card {
+  border-color: var(--xmind-primary-color, #1677ff);
+  box-shadow: 0 0 0 2px rgba(22, 119, 255, 0.2);
+}
+
+/* 隐藏默认的节点背景形状 (设置为全透明) */
+.smm-node-shape {
+  fill: #ffffff00 !important;
+  stroke:#ffffff00 !important;
+}
+
+/* ================= 任务重要度样式 ================= */
+
+/* 高优先级 (High) - 橙色 */
+.custom-node-card.priority-high {
+  box-shadow: 0 4px 12px rgba(250, 173, 20, 0.4);
+  border-color: rgba(250, 173, 20, 0.6);
+}
+
+.custom-node-card.priority-high:hover {
+  box-shadow: 0 6px 16px rgba(250, 173, 20, 0.5);
+  border-color: rgba(250, 173, 20, 0.8);
+}
+
+/* 中优先级 (Normal) - 蓝色 (默认) */
+.custom-node-card.priority-normal {
+  box-shadow: 0 2px 8px rgba(24, 144, 255, 0.2);
+  border-color: rgba(24, 144, 255, 0.4);
+}
+
+.custom-node-card.priority-normal:hover {
+  box-shadow: 0 4px 12px rgba(24, 144, 255, 0.3);
+  border-color: rgba(24, 144, 255, 0.6);
+}
+
+/* 低优先级 (Low) - 绿色 */
+.custom-node-card.priority-low {
+  box-shadow: 0 2px 8px rgba(82, 196, 26, 0.25);
+  border-color: rgba(82, 196, 26, 0.4);
+}
+
+.custom-node-card.priority-low:hover {
+  box-shadow: 0 4px 12px rgba(82, 196, 26, 0.35);
+  border-color: rgba(82, 196, 26, 0.6);
+}
+
+/* 选中状态优先于优先级样式 */
+.smm-node-active .custom-node-card.priority-high,
+.smm-node-active .custom-node-card.priority-normal,
+.smm-node-active .custom-node-card.priority-low {
+  border-color: var(--xmind-primary-color, #1677ff);
+  box-shadow: 0 0 0 2px rgba(22, 119, 255, 0.2);
+}

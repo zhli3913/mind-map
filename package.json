@@ -1,0 +1,26 @@
+{
+  "name": "ai-mind-map",
+  "version": "1.0.0",
+  "description": "AI Mind Map - 智能思维导图组件",
+  "private": true,
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "antd": "^5.8.0",
+    "simple-mind-map": "^0.10.4",
+    "dhtmlx-gantt": "^7.1.12",
+    "dayjs": "^1.11.9"
+  },
+  "devDependencies": {
+    "@types/react": "^18.0.33",
+    "@types/react-dom": "^18.0.11",
+    "@vitejs/plugin-react": "^4.0.0",
+    "typescript": "^5.0.3",
+    "vite": "^4.3.9"
+  }
+}

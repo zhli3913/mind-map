@@ -1,0 +1,445 @@
+/* MindMapProject 组件样式 - 参考 XMind UI */
+
+:root {
+  --xmind-bg-color: #f5f5f5;
+  --xmind-panel-bg: #ffffff;
+  --xmind-border-color: #e0e0e0;
+  --xmind-primary-color: #1677ff;
+  --xmind-primary-hover: #4096ff;
+  --xmind-text-color: #333333;
+  --xmind-text-secondary: #666666;
+  --xmind-hover-bg: rgba(0, 0, 0, 0.04);
+  --xmind-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --xmind-shadow-md: 0 4px 6px rgba(0, 0, 0, 0.05);
+  --xmind-border-radius: 6px;
+  /* 增加工具栏高度以容纳垂直按钮 */
+  --xmind-toolbar-height: 80px; 
+  --xmind-header-height: 40px;
+}
+
+/* 整体容器 */
+.xmind-container {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--xmind-bg-color);
+  border: 1px solid var(--xmind-border-color);
+  border-radius: var(--xmind-border-radius);
+  overflow: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  color: var(--xmind-text-color);
+}
+
+/* 顶部菜单栏 - 移除渐变，更扁平 */
+.xmind-menu-bar {
+  height: var(--xmind-header-height);
+  background-color: var(--xmind-panel-bg);
+  border-bottom: 1px solid var(--xmind-border-color);
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  justify-content: flex-end; /* 菜单栏内容居右 */
+}
+
+.menu-items {
+  display: flex;
+  gap: 8px;
+}
+
+.menu-item {
+  padding: 6px 12px;
+  font-size: 14px;
+  color: var(--xmind-text-color);
+  cursor: pointer;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+  font-weight: 500;
+}
+
+.menu-item:hover {
+  background-color: var(--xmind-hover-bg);
+  color: var(--xmind-primary-color);
+}
+
+/* 工具栏 - 更新背景色和内边距 */
+.xmind-toolbar {
+  height: var(--xmind-toolbar-height);
+  background-color: #f7f9fa; /* 浅灰色背景，突出白色卡片 */
+  border-bottom: 1px solid var(--xmind-border-color);
+  display: flex;
+  align-items: center;
+  justify-content: center; /* 工具栏内容整体居中 */
+  padding: 0 16px;
+  gap: 12px;
+  box-shadow: var(--xmind-shadow-sm);
+  z-index: 10;
+  overflow-x: auto; /* 小屏幕支持横向滚动 */
+}
+
+/* 隐藏滚动条但保留功能 */
+.xmind-toolbar::-webkit-scrollbar {
+  height: 0px;
+  background: transparent;
+}
+
+.toolbar-section {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 100%;
+}
+
+.toolbar-section.mindmap-toolbar {
+  flex: 1;
+  justify-content: center; /* 内部也居中 */
+}
+
+/* 工具栏分组 - 卡片样式 */
+.toolbar-group {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background-color: #ffffff;
+  padding: 6px 8px;
+  border-radius: 8px;
+  border: 1px solid #edf1f2;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+  height: 64px;
+}
+
+/* 垂直按钮样式 */
+.toolbar-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 60px; /* 固定宽度 */
+  height: 100%;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: all 0.2s;
+  padding: 2px 0;
+  color: var(--xmind-text-color);
+}
+
+.toolbar-btn:hover {
+  background-color: var(--xmind-hover-bg);
+  color: var(--xmind-primary-color);
+}
+
+.toolbar-btn.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  filter: grayscale(100%);
+}
+
+.toolbar-btn.disabled:hover {
+  background-color: transparent;
+  color: var(--xmind-text-color);
+}
+
+.btn-icon {
+  font-size: 20px;
+  margin-bottom: 4px;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid transparent;
+  border-radius: 4px;
+}
+
+/* 模仿图中图标带框的效果（可选，根据需要调整） */
+.toolbar-btn:hover .btn-icon {
+  background-color: rgba(22, 119, 255, 0.05);
+  border-color: rgba(22, 119, 255, 0.2);
+}
+
+.btn-label {
+  font-size: 11px;
+  line-height: 1.2;
+  text-align: center;
+  transform: scale(0.95);
+  white-space: nowrap;
+}
+
+/* 特殊处理缩放组 */
+.toolbar-group.zoom-group {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  padding-right: 12px;
+}
+
+.zoom-controls {
+  display: flex;
+  align-items: center;
+  background-color: #f5f5f5;
+  border-radius: 4px;
+  padding: 2px;
+  margin-right: 4px;
+}
+
+.zoom-controls .ant-btn {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.zoom-level {
+  font-size: 12px;
+  color: var(--xmind-text-color);
+  min-width: 40px;
+  text-align: center;
+  font-weight: 600;
+}
+
+/* 占位符 */
+.toolbar-spacer {
+  flex: 1;
+}
+
+/* 布局选择按钮 - 保持原样或调整 */
+.toolbar-group.layout-group .ant-btn {
+  width: auto;
+  padding: 0 8px;
+}
+
+.toolbar-divider {
+  display: none; /* 卡片式布局不需要分割线 */
+}
+
+
+/* 主内容区 */
+.xmind-main {
+  flex: 1;
+  display: flex;
+  position: relative;
+  overflow: hidden;
+}
+
+/* 左侧大纲面板 - 已移除 */
+
+/* 画布区域 */
+.xmind-canvas {
+  flex: 1;
+  background-color: var(--xmind-bg-color);
+  position: relative;
+  overflow: hidden;
+  min-height: 400px;
+  /* 网格背景 */
+  background-image: 
+    linear-gradient(#e5e5e5 1px, transparent 1px),
+    linear-gradient(90deg, #e5e5e5 1px, transparent 1px);
+  background-size: 20px 20px;
+  background-position: -1px -1px;
+}
+
+.xmind-canvas .mind-map-canvas {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+
+/* 右侧面板容器 (Sidebar + Content) */
+.xmind-right-container {
+  display: flex;
+  flex-direction: row;
+  height: 100%;
+  position: absolute; /* 改为 absolute 以悬浮在画布上 */
+  right: 0;
+  top: 0;
+  bottom: 0;
+  z-index: 20;
+  pointer-events: none; /* 容器本身不阻挡点击，子元素阻挡 */
+}
+
+/* 左侧垂直导航栏 */
+.right-panel-sidebar {
+  width: 60px;
+  background-color: #ffffff;
+  border-left: 1px solid var(--xmind-border-color);
+  border-radius: 8px 0 0 8px; /* 添加圆角 */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center; /* 垂直居中 */
+  padding: 12px 0; /* 移除顶部内边距，改为上下对称 */
+  flex-shrink: 0;
+  box-shadow: -2px 0 8px rgba(0,0,0,0.05);
+  z-index: 30;
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%); /* 垂直居中定位 */
+  height: auto; /* 高度自适应内容 */
+  min-height: 300px; /* 最小高度 */
+  pointer-events: auto; /* 恢复点击 */
+  transition: right 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* 当面板打开时，侧边栏向左移动 */
+.xmind-right-container.panel-open .right-panel-sidebar {
+  right: 465px; /* 移动面板宽度的距离 */
+  border-radius: 0; /* 移除圆角，与面板衔接 */
+  border-right: 1px solid var(--xmind-border-color); /* 添加右边框 */
+}
+
+.nav-item {
+  width: 48px;
+  height: 64px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  margin-bottom: 4px;
+  border-radius: 6px;
+  color: var(--xmind-text-secondary);
+  transition: all 0.2s;
+}
+
+.nav-item:hover {
+  background-color: var(--xmind-hover-bg);
+  color: var(--xmind-text-color);
+}
+
+.nav-item.active {
+  color: var(--xmind-primary-color);
+  background-color: #e6f4ff;
+  position: relative;
+}
+
+/* 激活时的左侧指示条 */
+.nav-item.active::before {
+  content: '';
+  position: absolute;
+  right: -6px; /* 改为右侧指示条，或者根据设计调整 */
+  top: 50%;
+  transform: translateY(-50%);
+  width: 4px;
+  height: 24px;
+  background-color: var(--xmind-primary-color);
+  border-radius: 2px 0 0 2px;
+  display: none; /* 暂时隐藏指示条，因为背景色已经足够明显 */
+}
+
+.nav-icon {
+  font-size: 20px;
+  margin-bottom: 6px;
+}
+
+.nav-label {
+  font-size: 11px;
+  transform: scale(0.9);
+  white-space: nowrap;
+}
+
+/* 右侧内容区 (滑出式) */
+.right-content-panel {
+  position: absolute;
+  right: 0; /* 面板始终在最右侧 */
+  top: 0;
+  bottom: 0;
+  width: 465px;
+  background-color: var(--xmind-panel-bg);
+  border-left: 1px solid var(--xmind-border-color);
+  display: flex;
+  flex-direction: column;
+  box-shadow: -4px 0 12px rgba(0,0,0,0.05);
+  transition: transform 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+  z-index: 25;
+  pointer-events: auto;
+}
+
+.right-content-panel.hidden {
+  transform: translateX(100%); /* 向右滑出隐藏 */
+  box-shadow: none;
+}
+
+.right-content-panel.visible {
+  transform: translateX(0);
+}
+
+.content-header {
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--xmind-border-color);
+}
+
+.header-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--xmind-text-color);
+}
+
+.close-btn {
+  color: var(--xmind-text-secondary);
+}
+
+.close-btn:hover {
+  color: var(--xmind-text-color);
+  background-color: var(--xmind-hover-bg);
+}
+
+.content-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+}
+
+/* 面板折叠按钮 */
+.panel-collapse-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 20px;
+  height: 40px;
+  background-color: var(--xmind-panel-bg);
+  border: 1px solid var(--xmind-border-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 100;
+  font-size: 10px;
+  color: var(--xmind-text-secondary);
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.panel-collapse-btn:hover {
+  background-color: #fafafa;
+  color: var(--xmind-primary-color);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* 滚动条美化 */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d9d9d9;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #bfbfbf;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* 响应式 */
+@media (max-width: 1200px) {
+  /* 已移除左侧面板相关响应式 */
+}
